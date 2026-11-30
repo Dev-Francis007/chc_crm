@@ -1,0 +1,443 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root {
+    /* Core Dashboard Colors */
+    --primary-navy: #0A2540;
+    --electric-blue: #007BFF;
+    --bg-light: #F8FAFC;
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+    --white: #FFFFFF;
+    --border-color: #E2E8F0;
+    --input-bg: #F1F5F9;
+
+    /* Landing Page Legacy Variables (For safe fallback) */
+    --navy: #1a3a4a;
+    --dark-navy: #0f1f2e;
+    --gold: #b8956a;
+    --gold-light: #d4af8f;
+    --charcoal: #0a1419;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --shadow: 0 18px 60px rgba(0, 0, 0, 0.32);
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    display: flex;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* =========================================================
+   1. UNIFIED PREMIUM SIDEBAR
+========================================================= */
+.sidebar {
+    width: 260px;
+    background-color: #0B1727;
+    /* Deep Premium Navy */
+    color: #FFFFFF;
+    height: 100vh;
+    padding: 25px 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #1E293B;
+    z-index: 1000;
+}
+
+.main {
+    margin-left: 260px;
+    /* Matches sidebar width */
+    padding: 40px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+}
+
+.sidebar-logo {
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.sidebar-logo img {
+    max-width: 130px;
+    background: white;
+    padding: 6px;
+    border-radius: 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-user {
+    margin-bottom: 30px;
+    color: #94A3B8;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-user strong {
+    color: #F8FAFC;
+    font-size: 16px;
+    display: block;
+    margin-top: 4px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+
+.sidebar-menu li {
+    margin-bottom: 12px;
+}
+
+.sidebar-link {
+    color: #E2E8F0;
+    text-decoration: none;
+    font-size: 14px;
+    display: block;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.sidebar-link.active {
+    background: rgba(59, 130, 246, 0.15);
+    /* Electric blue tint */
+    color: #60A5FA;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    font-weight: 700;
+}
+
+.sidebar-logout {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-logout a {
+    color: #EF4444;
+    text-decoration: none;
+    display: block;
+    padding: 12px 0;
+    font-weight: 700;
+    text-align: center;
+    transition: all 0.2s;
+    border-radius: 8px;
+}
+
+.sidebar-logout a:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/* =========================================================
+   2. CARDS & PANELS
+========================================================= */
+.card,
+.modern-card {
+    background-color: var(--white);
+    padding: 35px 40px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+}
+
+/* =========================================================
+   3. PREMIUM FORM STYLING (The Grids & Inputs)
+========================================================= */
+.form-header {
+    font-size: 26px;
+    color: var(--primary-navy);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Handles both .form-label and .modern-label gracefully */
+.form-label,
+.modern-label {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-label span,
+.modern-label span {
+    color: #ef4444;
+    font-size: 16px;
+    vertical-align: middle;
+}
+
+/* Handles both .input-style and .modern-input gracefully */
+.input-style,
+.modern-input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 15px;
+    background-color: var(--input-bg);
+    color: var(--text-dark);
+    transition: all 0.2s ease-in-out;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.input-style::placeholder,
+.modern-input::placeholder {
+    color: #94A3B8;
+}
+
+.input-style:focus,
+.modern-input:focus {
+    border-color: #3B82F6;
+    background-color: var(--white);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.input-style:disabled,
+.input-style[readonly],
+.modern-input:disabled,
+.modern-input[readonly] {
+    background-color: #E2E8F0;
+    color: #64748B;
+    cursor: not-allowed;
+    border-color: transparent;
+    font-weight: 600;
+}
+
+/* =========================================================
+   4. BUTTONS
+========================================================= */
+.btn,
+.btn-submit {
+    background-color: var(--electric-blue);
+    color: var(--white);
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.15);
+    text-align: center;
+}
+
+.btn:hover,
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 123, 255, 0.25);
+    background-color: #0069d9;
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 10px;
+    font-size: 16px;
+    padding: 16px;
+    display: block;
+}
+
+/* =========================================================
+   5. BANNERS & BADGES
+========================================================= */
+.success-banner {
+    background: #dcfce7;
+    color: #166534;
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+    font-weight: 600;
+    border: 1px solid #bbf7d0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge-pending {
+    background-color: #FEF3C7;
+    color: #047857;
+    border: 1px solid #34D399;
+}
+
+.badge-new {
+    background-color: #E0E7FF;
+    color: #1D4ED8;
+    border: 1px solid #93C5FD;
+}
+
+/* Dynamic Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-New {
+    background: #e0f2fe;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+}
+
+.status-PendingVerification {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+.status-NeedsRevision {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.status-Disqualified {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.status-NeedPost,
+.status-Qualified {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.status-VM {
+    background: #ffedd5;
+    color: #9a3412;
+    border: 1px solid #fed7aa;
+}
+
+/* =========================================================
+   6. TABLES
+========================================================= */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13.5px;
+}
+
+.table th,
+.table td {
+    padding: 16px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.table th {
+    background-color: #F8FAFC;
+    color: #475569;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+}
+
+/* =========================================================
+   7. AUTH PAGES (LOGIN)
+========================================================= */
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    margin: 120px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--border-color);
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px 16px;
+    margin: 10px 0;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 15px;
+    background-color: var(--input-bg);
+}
+
+.login-box button {
+    width: 100%;
+    padding: 14px;
+    background: var(--electric-blue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 15px;
+    margin-top: 10px;
+    transition: background-color 0.2s;
+}
+
+.login-box button:hover {
+    background: #0069d9;
+}
